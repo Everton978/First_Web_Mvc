@@ -1,3 +1,4 @@
+using Microsoft.EntityFrameworkCore;
 namespace Sales_web_Mvc
 {
     public class Program
@@ -5,6 +6,9 @@ namespace Sales_web_Mvc
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+            var connectionString = builder.Configuration.GetConnectionString("Sales_web_MvcContext") ?? throw new InvalidOperationException("Connection string 'Sales_web_MvcContext' not found.");
+
+            builder.Services.AddDbContext<Sales_web_MvcContext>(options => options.UseSqlServer(connectionString));
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
